@@ -1,0 +1,560 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tracker Anggaran 450K (12–30 Des)</title>
+    <style>
+        :root {
+            --primary: #2563eb;
+            --primary-dark: #1d4ed8;
+            --bg: #f8fafc;
+            --card: #ffffff;
+            --text: #0f172a;
+            --muted: #64748b;
+            --border: #e2e8f0;
+            --success: #16a34a;
+            --warning: #d97706;
+            --danger: #dc2626;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg);
+            color: var(--text);
+            padding: 16px;
+            max-width: 540px;
+            margin: 0 auto;
+            padding-bottom: 40px;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 18px;
+        }
+
+        header h1 {
+            font-size: 1.25rem;
+            font-weight: 700;
+        }
+
+        header p {
+            font-size: 0.85rem;
+            color: var(--muted);
+            margin-top: 4px;
+        }
+
+        .card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 16px;
+            margin-bottom: 14px;
+            box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+        }
+
+        .main-balance {
+            text-align: center;
+            background: linear-gradient(135deg, #1e293b, #0f172a);
+            color: white;
+            border: none;
+        }
+
+        .main-balance .label {
+            font-size: 0.8rem;
+            opacity: 0.8;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .main-balance .amount {
+            font-size: 2rem;
+            font-weight: 800;
+            margin: 6px 0;
+        }
+
+        .main-balance .sub-info {
+            font-size: 0.8rem;
+            opacity: 0.9;
+            display: flex;
+            justify-content: space-around;
+            margin-top: 12px;
+            padding-top: 12px;
+            border-top: 1px solid rgba(255,255,255,0.15);
+        }
+
+        .pos-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 8px;
+            margin-bottom: 14px;
+        }
+
+        .pos-item {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 10px 8px;
+            text-align: center;
+        }
+
+        .pos-item .pos-title {
+            font-size: 0.72rem;
+            color: var(--muted);
+            font-weight: 600;
+        }
+
+        .pos-item .pos-rem {
+            font-size: 0.9rem;
+            font-weight: 700;
+            margin-top: 4px;
+        }
+
+        .pos-item .pos-cap {
+            font-size: 0.68rem;
+            color: var(--muted);
+            margin-top: 2px;
+        }
+
+        .section-title {
+            font-size: 0.95rem;
+            font-weight: 700;
+            margin-bottom: 12px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .quick-btns {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 8px;
+            margin-bottom: 14px;
+        }
+
+        .quick-btn {
+            background: #eff6ff;
+            color: var(--primary);
+            border: 1px solid #bfdbfe;
+            border-radius: 8px;
+            padding: 8px 6px;
+            font-size: 0.78rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.15s;
+        }
+
+        .quick-btn:active {
+            transform: scale(0.97);
+            background: #dbeafe;
+        }
+
+        .form-group {
+            margin-bottom: 10px;
+        }
+
+        label {
+            display: block;
+            font-size: 0.8rem;
+            font-weight: 600;
+            margin-bottom: 4px;
+            color: var(--text);
+        }
+
+        input, select {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            font-size: 0.9rem;
+            background: #fff;
+        }
+
+        input:focus, select:focus {
+            outline: none;
+            border-color: var(--primary);
+        }
+
+        .row-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
+        }
+
+        .btn-submit {
+            width: 100%;
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 12px;
+            border-radius: 8px;
+            font-size: 0.95rem;
+            font-weight: 600;
+            cursor: pointer;
+            margin-top: 4px;
+        }
+
+        .btn-submit:hover {
+            background: var(--primary-dark);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.82rem;
+        }
+
+        th, td {
+            padding: 8px 6px;
+            text-align: left;
+            border-bottom: 1px solid var(--border);
+        }
+
+        th {
+            color: var(--muted);
+            font-weight: 600;
+            font-size: 0.75rem;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-size: 0.7rem;
+            font-weight: 600;
+        }
+
+        .badge-makan { background: #dcfce7; color: #166534; }
+        .badge-bensin { background: #fef3c7; color: #92400e; }
+        .badge-cadangan { background: #fee2e2; color: #991b1b; }
+
+        .btn-del {
+            background: none;
+            border: none;
+            color: var(--danger);
+            font-weight: 700;
+            cursor: pointer;
+            padding: 2px 6px;
+        }
+
+        .empty-state {
+            text-align: center;
+            color: var(--muted);
+            font-size: 0.82rem;
+            padding: 16px 0;
+        }
+
+        .footer-actions {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 12px;
+            gap: 8px;
+        }
+
+        .btn-outline {
+            flex: 1;
+            background: transparent;
+            border: 1px solid var(--border);
+            padding: 8px;
+            border-radius: 8px;
+            font-size: 0.78rem;
+            color: var(--muted);
+            cursor: pointer;
+        }
+
+        .btn-outline.danger {
+            color: var(--danger);
+            border-color: #fecaca;
+        }
+
+        .text-danger { color: var(--danger) !important; }
+        .text-success { color: var(--success) !important; }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Tracker Anggaran 450K</h1>
+        <p>Periode 12 – 30 Desember 2026 (19 Hari)</p>
+    </header>
+
+    <!-- Saldo Utama -->
+    <div class="card main-balance">
+        <div class="label">Sisa Total Uang</div>
+        <div class="amount" id="totalRemaining">Rp 450.000</div>
+        <div class="sub-info">
+            <div>Terpakai: <strong id="totalSpent">Rp 0</strong></div>
+            <div>Jatah Makan Hari Ini: <strong id="todayFoodRem">Rp 20.000</strong></div>
+        </div>
+    </div>
+
+    <!-- Rincian Per Pos -->
+    <div class="pos-grid">
+        <div class="pos-item">
+            <div class="pos-title">Makan Utama</div>
+            <div class="pos-rem" id="remMakan">Rp 380.000</div>
+            <div class="pos-cap">dari Rp 380rb</div>
+        </div>
+        <div class="pos-item">
+            <div class="pos-title">Bensin (3x Mgg)</div>
+            <div class="pos-rem" id="remBensin">Rp 30.000</div>
+            <div class="pos-cap">dari Rp 30rb</div>
+        </div>
+        <div class="pos-item">
+            <div class="pos-title">Cadangan</div>
+            <div class="pos-rem" id="remCadangan">Rp 40.000</div>
+            <div class="pos-cap">dari Rp 40rb</div>
+        </div>
+    </div>
+
+    <!-- Form Input -->
+    <div class="card">
+        <div class="section-title">Catat Pengeluaran Baru</div>
+        
+        <div class="quick-btns">
+            <button type="button" class="quick-btn" onclick="quickAdd('Makan Utama', 10000, 'Makan 10k')">+ Makan 10k</button>
+            <button type="button" class="quick-btn" onclick="quickAdd('Bensin', 10000, 'Bensin Minggu')">+ Bensin 10k</button>
+            <button type="button" class="quick-btn" onclick="quickAdd('Cadangan', 5000, 'Kebutuhan Lain')">+ Lainnya 5k</button>
+        </div>
+
+        <form id="expenseForm">
+            <div class="row-2">
+                <div class="form-group">
+                    <label for="dateInput">Tanggal</label>
+                    <input type="date" id="dateInput" min="2026-12-12" max="2026-12-30" required>
+                </div>
+                <div class="form-group">
+                    <label for="categoryInput">Pos Anggaran</label>
+                    <select id="categoryInput" required>
+                        <option value="Makan Utama">Makan Utama</option>
+                        <option value="Bensin">Bensin</option>
+                        <option value="Cadangan">Cadangan / Darurat</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="row-2">
+                <div class="form-group">
+                    <label for="amountInput">Nominal (Rp)</label>
+                    <input type="number" id="amountInput" placeholder="10000" min="500" step="500" required>
+                </div>
+                <div class="form-group">
+                    <label for="noteInput">Keterangan</label>
+                    <input type="text" id="noteInput" placeholder="Nasi warteg / bensin" required>
+                </div>
+            </div>
+
+            <button type="submit" class="btn-submit">Simpan Pengeluaran</button>
+        </form>
+    </div>
+
+    <!-- Tabel Riwayat -->
+    <div class="card">
+        <div class="section-title">
+            <span>Riwayat Pemakaian</span>
+            <span id="txCount" style="font-size: 0.78rem; color: var(--muted);">0 transaksi</span>
+        </div>
+
+        <div id="tableWrapper">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Tgl</th>
+                        <th>Pos & Ket</th>
+                        <th>Jumlah</th>
+                        <th></th>
+                    </tr>
+                </thead>
+                <tbody id="txTableBody"></tbody>
+            </table>
+            <div id="emptyState" class="empty-state">Belum ada pengeluaran tercatat.</div>
+        </div>
+
+        <div class="footer-actions">
+            <button type="button" class="btn-outline" onclick="exportCSV()">Download CSV</button>
+            <button type="button" class="btn-outline danger" onclick="resetAll()">Reset Data</button>
+        </div>
+    </div>
+
+    <script>
+        const BUDGET = {
+            total: 450000,
+            'Makan Utama': 380000,
+            'Bensin': 30000,
+            'Cadangan': 40000
+        };
+
+        const STORAGE_KEY = 'budget_450k_des2026';
+        let transactions = JSON.parse(localStorage.getItem(STORAGE_KEY)) || [];
+
+        const dateInput = document.getElementById('dateInput');
+        
+        // Set default tanggal ke hari ini jika masuk rentang 12-30 Des 2026, jika belum set ke 12 Des 2026
+        function initDate() {
+            const today = new Date().toISOString().split('T')[0];
+            if (today >= '2026-12-12' && today <= '2026-12-30') {
+                dateInput.value = today;
+            } else {
+                dateInput.value = '2026-12-12';
+            }
+        }
+
+        function formatRp(num) {
+            const prefix = num < 0 ? '-Rp ' : 'Rp ';
+            return prefix + Math.abs(num).toLocaleString('id-ID');
+        }
+
+        function formatShortDate(dateStr) {
+            const parts = dateStr.split('-');
+            return `${parts[2]}/${parts[1]}`;
+        }
+
+        function saveAndRender() {
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(transactions));
+            render();
+        }
+
+        function render() {
+            let spent = {
+                'Makan Utama': 0,
+                'Bensin': 0,
+                'Cadangan': 0
+            };
+
+            const selectedDate = dateInput.value;
+            let todayFoodSpent = 0;
+
+            transactions.forEach(tx => {
+                spent[tx.category] += tx.amount;
+                if (tx.date === selectedDate && tx.category === 'Makan Utama') {
+                    todayFoodSpent += tx.amount;
+                }
+            });
+
+            const totalSpent = spent['Makan Utama'] + spent['Bensin'] + spent['Cadangan'];
+            const totalRem = BUDGET.total - totalSpent;
+
+            const remMakan = BUDGET['Makan Utama'] - spent['Makan Utama'];
+            const remBensin = BUDGET['Bensin'] - spent['Bensin'];
+            const remCadangan = BUDGET['Cadangan'] - spent['Cadangan'];
+            const todayFoodRem = 20000 - todayFoodSpent;
+
+            document.getElementById('totalRemaining').textContent = formatRp(totalRem);
+            document.getElementById('totalSpent').textContent = formatRp(totalSpent);
+            
+            const todayFoodEl = document.getElementById('todayFoodRem');
+            todayFoodEl.textContent = formatRp(todayFoodRem);
+            todayFoodEl.style.color = todayFoodRem < 0 ? '#fca5a5' : '#86efac';
+
+            updatePosElement('remMakan', remMakan);
+            updatePosElement('remBensin', remBensin);
+            updatePosElement('remCadangan', remCadangan);
+
+            const tbody = document.getElementById('txTableBody');
+            const emptyState = document.getElementById('emptyState');
+            document.getElementById('txCount').textContent = `${transactions.length} transaksi`;
+
+            tbody.innerHTML = '';
+            if (transactions.length === 0) {
+                emptyState.style.display = 'block';
+            } else {
+                emptyState.style.display = 'none';
+                // Urutkan terbaru di atas
+                const sorted = [...transactions].sort((a, b) => b.id - a.id);
+                sorted.forEach(tx => {
+                    const badgeClass = tx.category === 'Makan Utama' ? 'badge-makan' : 
+                                       tx.category === 'Bensin' ? 'badge-bensin' : 'badge-cadangan';
+                    const tr = document.createElement('tr');
+                    tr.innerHTML = `
+                        <td>${formatShortDate(tx.date)}</td>
+                        <td>
+                            <span class="badge ${badgeClass}">${tx.category}</span><br>
+                            <span style="color: var(--text);">${tx.note}</span>
+                        </td>
+                        <td style="font-weight: 600;">${formatRp(tx.amount)}</td>
+                        <td style="text-align: right;">
+                            <button class="btn-del" onclick="deleteTx(${tx.id})" title="Hapus">×</button>
+                        </td>
+                    `;
+                    tbody.appendChild(tr);
+                });
+            }
+        }
+
+        function updatePosElement(id, value) {
+            const el = document.getElementById(id);
+            el.textContent = formatRp(value);
+            el.className = 'pos-rem ' + (value < 0 ? 'text-danger' : '');
+        }
+
+        document.getElementById('expenseForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const newTx = {
+                id: Date.now(),
+                date: dateInput.value,
+                category: document.getElementById('categoryInput').value,
+                amount: parseInt(document.getElementById('amountInput').value, 10),
+                note: document.getElementById('noteInput').value.trim()
+            };
+
+            transactions.push(newTx);
+            document.getElementById('amountInput').value = '';
+            document.getElementById('noteInput').value = '';
+            saveAndRender();
+        });
+
+        function quickAdd(category, amount, note) {
+            const newTx = {
+                id: Date.now(),
+                date: dateInput.value,
+                category: category,
+                amount: amount,
+                note: note
+            };
+            transactions.push(newTx);
+            saveAndRender();
+        }
+
+        function deleteTx(id) {
+            if (confirm('Hapus catatan pengeluaran ini?')) {
+                transactions = transactions.filter(tx => tx.id !== id);
+                saveAndRender();
+            }
+        }
+
+        function resetAll() {
+            if (confirm('Hapus SEMUA riwayat transaksi dan kembalikan saldo ke Rp 450.000?')) {
+                transactions = [];
+                saveAndRender();
+            }
+        }
+
+        function exportCSV() {
+            if (transactions.length === 0) {
+                alert('Belum ada data untuk diunduh.');
+                return;
+            }
+            let csv = 'Tanggal,Pos Anggaran,Keterangan,Nominal\n';
+            transactions.forEach(tx => {
+                csv += `${tx.date},"${tx.category}","${tx.note}",${tx.amount}\n`;
+            });
+            const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+            const link = document.createElement('a');
+            link.href = URL.createObjectURL(blob);
+            link.download = 'laporan_anggaran_450k_des2026.csv';
+            link.click();
+        }
+
+        dateInput.addEventListener('change', render);
+
+        initDate();
+        render();
+    </script>
+</body>
+</html>
